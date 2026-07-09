@@ -32,6 +32,11 @@ class LarasendTransport extends AbstractTransport
             'html' => $original->getHtmlBody(),
             'text' => $original->getTextBody(),
             'headers' => $this->customHeaders($original),
+            'attachments' => array_map(fn ($part) => [
+                'filename' => $part->getFilename() ?? 'attachment',
+                'content' => base64_encode($part->getBody()),
+                'content_type' => $part->getMediaType().'/'.$part->getMediaSubtype(),
+            ], $original->getAttachments()),
         ]);
     }
 
